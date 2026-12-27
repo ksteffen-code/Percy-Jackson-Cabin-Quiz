@@ -1,39 +1,101 @@
 @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Nunito:wght@400;700&display=swap");
 
+html,
 body {
   margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
   min-height: 100vh;
   background: radial-gradient(circle at 50% 35%, #ffc15e, #f28c28 55%, #c85a12);
   color: #24160f;
   font-family: Nunito, sans-serif;
 }
 
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 28px;
+  background: url(assets/greek-border.png) repeat-x;
+  background-size: 29px 22px;
+}
+
+body::before {
+  top: 0;
+}
+
+body::after {
+  bottom: 0;
+}
+
 main img {
-    display: block;
-    margin: 0 auto;
-    text-align: center;
+  display: block;
+  width: 25%;
+  margin: 0 auto;
+  text-align: center;
 }
 
 main div {
   box-sizing: border-box;
-  max-width: 640px;
+  max-width: 830px;
   margin: 48px auto;
   padding: 32px;
-  background: #f9e7bf;
-  border: 3px solid #24160f;
   display: flex;
   flex-direction: column;
   gap: 16px;
   text-align: center;
 }
-h1, h2 { font-family: Cinzel, serif; margin: 0; }
+
+h1 {
+  font-size: 55px;
+}
+
+h1,
+h2 {
+  font-family: Cinzel, serif;
+  margin: 0;
+}
+
+p {
+  font-size: 20px;
+  line-height: 1.5;
+  width: 35ch;
+  margin: 0 auto;
+}
+
+.disclaimer {
+  font-size: 12px;
+  color: #6b5a4a;
+  text-align: center;
+}
+
 button {
   min-height: 52px;
+  display: block;
+  padding: 15px 40px;
+  margin: 10px auto;
+  max-width: 300px;
   border: 0;
   border-radius: 4px;
   background: #24160f;
   color: #fff4dc;
-  font: 700 18px Nunito, sans-serif;
+  font:
+    700 20px Nunito,
+    sans-serif;
   cursor: pointer;
+  letter-spacing: 1px;
 }
-button:focus-visible { outline: 4px solid #fff; }
+
+button:focus-visible {
+  outline: 4px solid #fff;
+}
+
+section div {
+  background: #f9e7bf;
+  border: 3px solid #24160f;
+}
