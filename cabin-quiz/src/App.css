@@ -4,7 +4,7 @@ html,
 body {
   margin: 0;
   padding: 0;
-  overflow: hidden;
+  overflow-x: hidden;
 }
 
 body {
@@ -20,9 +20,10 @@ body::after {
   position: fixed;
   left: 0;
   right: 0;
-  height: 28px;
-  background: url(assets/greek-border.png) repeat-x;
-  background-size: 29px 22px;
+  height: clamp(18px, 3vw, 24px);
+  background: url(assets/greek-border.png);
+  background-repeat: repeat-x;
+  background-size: auto 100%;
 }
 
 body::before {
@@ -65,8 +66,8 @@ h1 {
 }
 
 h2 {
-    font-size: 36px;
-    line-height: 1.4;
+  font-size: 36px;
+  line-height: 1.4;
 }
 
 h1,
@@ -176,9 +177,16 @@ main > .result {
   border: 3px solid #24160f;
 }
 
-.result h1 { font-size: 40px; }
-.result h2 { font-size: 16px; }
-.result p { width: auto; font-size: 17px; }
+.result h1 {
+  font-size: 40px;
+}
+.result h2 {
+  font-size: 16px;
+}
+.result p {
+  width: auto;
+  font-size: 17px;
+}
 
 .badge {
   width: 72px;
@@ -187,7 +195,9 @@ main > .result {
   display: grid;
   place-items: center;
   color: #fff;
-  font: 700 32px Cinzel, serif;
+  font:
+    700 32px Cinzel,
+    serif;
 }
 
 .details {
@@ -199,4 +209,26 @@ main > .result {
   text-align: left;
 }
 
-.details p { margin: 4px 0 0; }
+.details p {
+  margin: 4px 0 0;
+}
+
+@media (max-width: 800px) {
+  h2 {
+    font-size: 18px;
+  }
+  p,
+  .question-container button {
+    font-size: 12px;
+  }
+
+  button {
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 425px) {
+  .details {
+    padding-left: 40px;
+  }
+}
