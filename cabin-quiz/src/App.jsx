@@ -12,7 +12,7 @@ export default function App() {
     setStep(step + 1);
   }
 
-  function reset() {
+  function restart() {
     setStep(-1);
     setAnswers([]);
   }
@@ -42,7 +42,11 @@ export default function App() {
           <p>
             Question {step + 1} of {questions.length}
           </p>
-          <progress value={step + 1} max={questions.length} aria-label="Quiz progress"></progress>
+          <progress
+            value={step + 1}
+            max={questions.length}
+            aria-label="Quiz progress"
+          ></progress>
           <h2>{question.text}</h2>
           {question.answers.map((answer) => (
             <button key={answer.text} onClick={() => choose(answer.cabin)}>
@@ -55,11 +59,49 @@ export default function App() {
     );
   }
 
-  /*return (
-    <main>
-      <h1>Your Cabin is {cabins[step].name}</h1>
-      <p>{cabins[step].description}</p>
-      <button onClick={reset}>Restart Quiz</button>
+  const possible = (id) =>
+    questions.filter((q) => q.answers.some((a) => a.cabin === id)).length;
+
+  const count = (id) => answers.filter((a) => a === id).length;
+  const score = (id) => count(id) / possible(id);
+
+  const [winner, ...others] = Object.keys(cabins).sort(
+    (a, b) => score(b) - score(a),
+  );
+
+  return (
+    <main style={{ background: cabin.color }}>
+      <div className="result">
+        <p>You belong in</p>
+        <span className="badge" style={{ background: cabin.color }}>
+          {cabin.number}
+        </span>
+        <h1>
+          Cabin {cabin.number}: {cabin.god}
+        </h1>
+        <p>{cabin.about}</p>
+
+        <div className="details">
+          <section>
+            <h2>Strengths</h2>
+            <p>{cabin.strengths}</p>
+          </section>
+          <section>
+            <h2>Weaknesses</h2>
+            <p>{cabin.weaknesses}</p>
+          </section>
+          <section>
+            <h2>Canon siblings</h2>
+            <p>{cabin.siblings}</p>
+          </section>
+          <section>
+            <h2>Top matches</h2>
+            <p>{others.map((id) => cabins[id].god).join(", ")}</p>
+          </section>
+        </div>
+
+        <button onClick={restart}>Retake quiz</button>
+      </div>
     </main>
-  );*/
+  );
 }

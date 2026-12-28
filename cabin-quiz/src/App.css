@@ -113,7 +113,7 @@ button:focus-visible {
   box-sizing: border-box;
   margin: 0;
   width: 100%;
-  max-width: 700px;
+  max-width: 1030px;
   align-items: stretch;
   background: #f9e7bf;
   outline: 3px solid #24160f;
@@ -163,3 +163,40 @@ button:focus-visible {
   background: #24160f;
   box-shadow: inset 0 0 0 3px #fff4dc;
 }
+
+main > .result {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 720px;
+  margin: 0;
+  padding: 24px 28px;
+  gap: 5px;
+  align-items: center;
+  background: #f9e7bf;
+  border: 3px solid #24160f;
+}
+
+.result h1 { font-size: 40px; }
+.result h2 { font-size: 16px; }
+.result p { width: auto; font-size: 17px; }
+
+.badge {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font: 700 32px Cinzel, serif;
+}
+
+.details {
+  width: 100%;
+  padding-left: 90px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  text-align: left;
+}
+
+.details p { margin: 4px 0 0; }
