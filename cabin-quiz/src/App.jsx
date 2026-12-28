@@ -6,6 +6,7 @@ import "./App.css";
 export default function App() {
   const [step, setStep] = useState(-1);
   const [answers, setAnswers] = useState([]);
+  const [tieWinner, setTieWinner] = useState(null);
 
   function choose(cabin) {
     setAnswers([...answers, cabin]);
@@ -15,6 +16,7 @@ export default function App() {
   function restart() {
     setStep(-1);
     setAnswers([]);
+    setTieWinner(null);
   }
 
   if (step === -1) {
@@ -61,13 +63,33 @@ export default function App() {
 
   const possible = (id) =>
     questions.filter((q) => q.answers.some((a) => a.cabin === id)).length;
+  const score = (id) => answers.filter((a) => a === id).length / possible(id);
 
-  const count = (id) => answers.filter((a) => a === id).length;
-  const score = (id) => count(id) / possible(id);
+  const ranked = Object.keys(cabins).sort((a, b) => score(b) - score(a));
+  const tied = ranked.filter((id) => score(id) === score(ranked[0]));
 
-  const [winner, ...others] = Object.keys(cabins).sort(
-    (a, b) => score(b) - score(a),
-  );
+  if (tied.length > 1 && !tieWinner) {
+    return (
+      <main>
+        <div className="question-container">
+          <h2>One last choice. Which sounds most like you?</h2>
+          {tied.map((id) => (
+            <button
+              className="answer"
+              key={id}
+              onClick={() => setTieWinner(id)}
+            >
+              {cabins[id].tiebreak}
+            </button>
+          ))}
+        </div>
+      </main>
+    );
+  }
+
+  const winner = tieWinner || ranked[0];
+  const others = ranked.filter((id) => id !== winner).slice(0, 2);
+  const cabin = cabins[winner];
 
   return (
     <main style={{ background: cabin.color }}>
