@@ -38,7 +38,6 @@ main {
   box-sizing: border-box;
   width: 100%;
   min-height: 100vh;
-  padding: 48px 24px;
   display: flex;
   flex-direction: column;
   justify-content: center;
