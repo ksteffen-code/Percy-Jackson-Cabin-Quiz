@@ -113,7 +113,7 @@ export default function App() {
             <p>{cabin.weaknesses}</p>
           </section>
           <section>
-            <h2>Canon siblings</h2>
+            <h2>Your siblings</h2>
             <p>{cabin.siblings}</p>
           </section>
           <section>
